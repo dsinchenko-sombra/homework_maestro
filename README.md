@@ -1,3 +1,16 @@
+# Implementation Comments for Reviewers by Dmytro
+I've implement quite standard Rest api approach.
+
+Unfortunatelly I've faced with strange issues (`workplans` table name was `workSplans` which was not overridable by any effort I made) with postgress setup so I was need to switch to `mysql@8.0` server which I had no issues.
+
+I've used fk constraints and additional dependent constraints in a models as you mentioned in description.
+
+Gem "Pagy" for pagination results, and standart Rails build in enums.
+
+For json generation I've used to pick https://github.com/procore-oss/blueprinter but had no time to write custom blueprints, however it's quiet easy do to that.
+
+
+
 # Maestro Full-Stack Take-Home Test
 
 Your assignment is to build a Workplan/Task list web application that follows the design shown below (full design details in (`full-stack-take-home.fig`, which is a [Figma](https://www.figma.com/) file). The application will have 3 main components: Front-End React UI, Server and Database.
